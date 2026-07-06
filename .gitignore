@@ -1,0 +1,14 @@
+.idea/
+.vscode/
+*.iml
+
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.properties
+
+frontend/node_modules/
+frontend/dist/
+
+.DS_Store
+Thumbs.db
+.env

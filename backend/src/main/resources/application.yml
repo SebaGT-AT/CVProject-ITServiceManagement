@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: itsm-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/itsm_db
+    username: itsm_user
+    password: itsm_password
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
