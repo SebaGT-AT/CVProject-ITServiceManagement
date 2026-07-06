@@ -12,14 +12,10 @@ Proyecto portfolio orientado a construir una plataforma ITSM inspirada en Jira S
 
 ## Estado actual
 
-La `Etapa 1` deja lista la base profesional del proyecto:
+Las etapas implementadas hasta ahora son:
 
-- Monorepo con `backend` y `frontend`
-- Backend Spring Boot con estructura limpia inicial
-- Frontend React + Vite + Bootstrap
-- Docker Compose con PostgreSQL
-- Pipeline inicial de CI
-- Documentacion de arquitectura y roadmap
+- `Etapa 1`: fundacion profesional del monorepo
+- `Etapa 2`: autenticacion JWT, roles persistidos y modulo base de tickets
 
 ## Estructura
 
@@ -39,7 +35,20 @@ cd backend
 mvn spring-boot:run
 ```
 
-El endpoint de salud inicial queda disponible en `GET /api/v1/health`.
+Endpoints principales actuales:
+
+- `GET /api/v1/health`
+- `POST /api/v1/auth/login`
+- `GET /api/v1/auth/me`
+- `POST /api/v1/tickets`
+- `GET /api/v1/tickets`
+- `GET /api/v1/tickets/{ticketId}`
+
+Usuarios bootstrap de desarrollo:
+
+- `admin / Admin123!`
+- `agent / Agent123!`
+- `client / Client123!`
 
 ## Como levantar el frontend
 
@@ -51,4 +60,5 @@ npm run dev
 
 ## Documentacion
 
-La documentacion de la primera etapa esta en [docs/etapa-01-fundacion.md](/C:/Users/sebag/Documents/ITServiceManagement/docs/etapa-01-fundacion.md).
+- [Etapa 1 - Fundacion](/C:/Users/sebag/Documents/ITServiceManagement/docs/etapa-01-fundacion.md)
+- [Etapa 2 - Autenticacion y Tickets Base](/C:/Users/sebag/Documents/ITServiceManagement/docs/etapa-02-auth-tickets-base.md)

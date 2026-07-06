@@ -6,9 +6,15 @@ spring:
     password:
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create-drop
     open-in-view: false
 
   sql:
     init:
       mode: never
+
+app:
+  security:
+    jwt:
+      secret: 1234567890123456789012345678901234567890123456789012345678901234
+      expiration-seconds: 14400
