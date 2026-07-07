@@ -31,12 +31,13 @@ public class Ticket {
     @Column(nullable = false, length = 2000)
     private String description;
 
-    @Column(nullable = false, length = 80)
-    private String category;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 32)
-    private TicketPriority priority;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "priority_policy_id", nullable = false)
+    private PriorityPolicy priorityPolicy;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 32)
@@ -65,8 +66,8 @@ public class Ticket {
             String code,
             String title,
             String description,
-            String category,
-            TicketPriority priority,
+            Category category,
+            PriorityPolicy priorityPolicy,
             TicketStatus status,
             UserAccount client,
             UserAccount assignedAgent,
@@ -77,7 +78,7 @@ public class Ticket {
         this.title = title;
         this.description = description;
         this.category = category;
-        this.priority = priority;
+        this.priorityPolicy = priorityPolicy;
         this.status = status;
         this.client = client;
         this.assignedAgent = assignedAgent;
@@ -101,12 +102,12 @@ public class Ticket {
         return description;
     }
 
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public TicketPriority getPriority() {
-        return priority;
+    public PriorityPolicy getPriorityPolicy() {
+        return priorityPolicy;
     }
 
     public TicketStatus getStatus() {
@@ -131,5 +132,24 @@ public class Ticket {
 
     public OffsetDateTime getResolvedAt() {
         return resolvedAt;
+    }
+
+    public void assignAgent(UserAccount assignedAgent) {
+        this.assignedAgent = assignedAgent;
+        if (status == TicketStatus.NEW) {
+            this.status = TicketStatus.ASSIGNED;
+        }
+    }
+
+    public void changeStatus(TicketStatus status) {
+        this.status = status;
+        if (status == TicketStatus.RESOLVED) {
+            this.resolvedAt = OffsetDateTime.now();
+            return;
+        }
+
+        if (status != TicketStatus.CLOSED) {
+            this.resolvedAt = null;
+        }
     }
 }

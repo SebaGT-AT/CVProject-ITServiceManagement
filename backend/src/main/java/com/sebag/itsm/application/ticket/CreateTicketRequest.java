@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 public record CreateTicketRequest(
         @NotBlank @Size(max = 140) String title,
         @NotBlank @Size(max = 2000) String description,
-        @NotBlank @Size(max = 80) String category,
+        @NotBlank @Size(max = 80) String categoryName,
         @NotNull TicketPriority priority
 ) {
 }

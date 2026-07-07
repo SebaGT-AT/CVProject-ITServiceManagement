@@ -1,6 +1,7 @@
 package com.sebag.itsm.interfaces.rest;
 
 import com.sebag.itsm.domain.shared.ApiErrorResponse;
+import com.sebag.itsm.domain.shared.BusinessRuleException;
 import com.sebag.itsm.domain.shared.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.OffsetDateTime;
@@ -37,6 +38,14 @@ public class GlobalExceptionHandler {
             HttpServletRequest request
     ) {
         return buildResponse(HttpStatus.UNAUTHORIZED, "Invalid username or password", request.getRequestURI(), List.of());
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    public ResponseEntity<ApiErrorResponse> handleBusinessRule(
+            BusinessRuleException exception,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.BAD_REQUEST, exception.getMessage(), request.getRequestURI(), List.of());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

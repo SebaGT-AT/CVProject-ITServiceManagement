@@ -16,6 +16,7 @@ Las etapas implementadas hasta ahora son:
 
 - `Etapa 1`: fundacion profesional del monorepo
 - `Etapa 2`: autenticacion JWT, roles persistidos y modulo base de tickets
+- `Etapa 3`: categorias y prioridades persistidas, asignacion de agente y workflow inicial
 
 ## Estructura
 
@@ -43,6 +44,10 @@ Endpoints principales actuales:
 - `POST /api/v1/tickets`
 - `GET /api/v1/tickets`
 - `GET /api/v1/tickets/{ticketId}`
+- `PATCH /api/v1/tickets/{ticketId}/assignment`
+- `PATCH /api/v1/tickets/{ticketId}/status`
+- `GET /api/v1/tickets/catalog/categories`
+- `GET /api/v1/tickets/catalog/priorities`
 
 Usuarios bootstrap de desarrollo:
 
@@ -62,3 +67,4 @@ npm run dev
 
 - [Etapa 1 - Fundacion](/C:/Users/sebag/Documents/ITServiceManagement/docs/etapa-01-fundacion.md)
 - [Etapa 2 - Autenticacion y Tickets Base](/C:/Users/sebag/Documents/ITServiceManagement/docs/etapa-02-auth-tickets-base.md)
+- [Etapa 3 - Workflow y Catalogos de Tickets](/C:/Users/sebag/Documents/ITServiceManagement/docs/etapa-03-workflow-catalogos.md)
